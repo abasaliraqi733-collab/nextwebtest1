@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حركة NEXT | من البقاء إلى الحياة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #050505;
+            --accent-blue: #00d2ff;
+            --accent-silver: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: white;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Background Animation */
+        .bg-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, #003a4d 0%, transparent 70%);
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 50px;
+        }
+
+        .logo-text {
+            font-size: 5rem;
+            font-weight: 900;
+            letter-spacing: 10px;
+            color: var(--accent-silver);
+            text-shadow: 0 0 20px rgba(0, 210, 255, 0.5);
+            margin-bottom: 20px;
+            animation: fadeIn 2s ease-in;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: var(--accent-blue);
+        }
+
+        .manifesto {
+            max-width: 800px;
+            font-size: 1.3rem;
+            background: var(--glass);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 210, 255, 0.2);
+            backdrop-filter: blur(10px);
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .manifesto span {
+            color: var(--accent-blue);
+            font-weight: bold;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s all ease;
+            text-transform: uppercase;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--accent-blue);
+            color: black;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 25px rgba(0, 210, 255, 0.7);
+        }
+
+        .btn-secondary {
+            border: 1px solid var(--accent-silver);
+            color: var(--accent-silver);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent-silver);
+            color: black;
+        }
+
+        /* Coming Soon Section */
+        .section {
+            padding: 100px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .cv-platform {
+            background: linear-gradient(145deg, #0a0a0a, #111);
+            border-radius: 30px;
+            padding: 60px 20px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--accent-blue);
+        }
+
+        .section-desc {
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .email-form {
+            display: flex;
+            justify-content: center;
+            max-width: 500px;
+            margin: 0 auto;
+            gap: 10px;
+        }
+
+        .email-form input {
+            flex: 1;
+            padding: 15px 20px;
+            border-radius: 10px;
+            border: 1px solid #333;
+            background: #151515;
+            color: white;
+            outline: none;
+        }
+
+        .email-form button {
+            padding: 0 25px;
+            border-radius: 10px;
+            border: none;
+            background: var(--accent-blue);
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Support Section */
+        .support-cards {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: var(--glass);
+            padding: 30px;
+            border-radius: 20px;
+            width: 280px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--accent-blue);
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            padding: 50px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            margin-bottom: 20px;
+        }
+
+        .social-links a {
+            color: var(--accent-silver);
+            margin: 0 15px;
+            text-decoration: none;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .logo-text { font-size: 3rem; }
+            h1 { font-size: 1.8rem; }
+            .manifesto { font-size: 1.1rem; padding: 25px; }
+            .email-form { flex-direction: column; }
+            .btn { width: 100%; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo-text">NEXT</div>
+            <h1>العملة الجديدة NEXT: من العبودية الحديثة إلى الحرية</h1>
+            <div class="manifesto">
+                تقضي 40 عاماً من عمرك في ملاحقة 'ورق' مطبوع، لكي تشتري حقك في البقاء على كوكب هو أصلاً ملكك.
+
+نحن في NEXT لا نطلب منك إصلاح النظام القديم.. نحن هنا لنقول لك إن النظام قد انتهى بالفعل، ونحن نبني البديل الآن.
+
+<h3 style="color:var(--accent-silver); margin-bottom:20px;">الخطة بسيطة:</h3>
+                <ul class="laws">
+                    <li><strong>1. الخبز والسكن حق كوني</strong> لا يُباع ولا يُشترى.</li>
+                    <li><strong>2. قيمتك ليست في جيبك</strong> بل في "سمعتك" وما تقدمه لغيرك.</li>
+                    <li><strong>3. العمل شغف وليس عبودية</strong> نحن نأكل لنعيش، ولا نعيش لنأكل.</li>
+                </ul>
+            </div>
+            <div class="btn-group">
+                <a href="https://youtube.com/yourchannel" class="btn btn-primary">شاهد أولى خطواتنا</a>
+                <a href="https://t.me/yourgroup" class="btn btn-secondary">انضم إلى مجتمعنا</a>
+            </div>
+        </header>
+<style>
+    .evolution-box {
+        background: rgba(0, 210, 255, 0.03);
+        border-right: 4px solid #00d2ff;
+        padding: 40px;
+        border-radius: 10px;
+        margin: 40px 0;
+        backdrop-filter: blur(10px);
+    }
+    .evolution-timeline {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 30px;
+        font-weight: bold;
+        color: #a0a0a0;
+        font-size: 0.9rem;
+    }
+    .evolution-timeline span {
+        color: #00d2ff;
+        font-size: 1.2rem;
+        text-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
+    }
+    .evolution-text {
+        font-size: 1.2rem;
+        line-height: 1.9;
+        text-align: right;
+        color: #e0e0e0;
+    }
+    .highlight-blue {
+        color: #00d2ff;
+        font-weight: bold;
+    }
+    @media (max-width: 768px) {
+        .evolution-box { padding: 25px; }
+        .evolution-text { font-size: 1.1rem; }
+    }
+</style>
+
+<section class="container">
+    <div class="evolution-box">
+        <div class="evolution-timeline">
+            المقايضة ← العملات المعدنية ← العملات الورقية ← العملات الرقمية ← <span>عملة السيرة الذاتية CV</span>
+        </div>
+
+        <p class="evolution-text">
+            لقد تطور الإنسان عبر الزمن من المقايضة إلى العملات المعدنية إلى الورقية وصولاً إلى العملات الرقمية، لكن الآن حان وقت التطور للعملة التالية التي تعيد للإنسان قيمته وهي <span class="highlight-blue">عملة السيرة الذاتية CV</span>؛ فثروتك الحقيقية هي أنت.
+            <br><br>
+            وللعملة الجديدة قوة حقيقية تجعلك حراً فعلاً، ولا تعيش في <strong>"وهم الحرية"</strong> الذي يجعلك تعمل شهراً كاملاً ثم تنفق كل ما جمعته لتعود من الصفر في الشهر التالي. 
+            <br><br>
+            في NEXT، كل شهر أو يوم أو ساعة تقضيها بعمل ما تحب <span class="highlight-blue">تبقى في سيرتك للأبد</span>، ولا يحق لأي أحد سلب أي دقيقة من حياتك وضعت خبرتك أو موهبتك أو ما تحب عمله فيها.
+        </p>
+    </div>
+</section>
+        <section class="section cv-platform">
+            <h2 class="section-title">قريباً: منصة NEXT (السجل الذكي)</h2>
+            <p class="section-desc">
+                نعمل حالياً على إطلاق أول منصة لا مركزية توثق "ثروتك الحقيقية". 
+                هذه المنصة ستكون بمثابة سيرتك الذاتية (CV) الجديدة والعملة الوحيدة التي تحتاجها والتي هي انت. 
+                هنا ستسجل مواهبك، ما تحب القيام به، وما ترغب في تعلمه.
+            </p>
+            <p style="color: var(--accent-blue); margin-bottom: 20px; font-weight: bold;">
+                ابدأ الاستثمار "بنفسك" بدلاً من المال وكن حرا.
+            </p>
+            <form class="email-form">
+                <input type="email" placeholder="بريدك الإلكتروني" required>
+                <button type="submit">أخبروني عند الإطلاق</button>
+            </form>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">ابدا الاستثمار بعملة المستقبل  </h2>
+            <p class="section-desc">
+                انت لا تفني عمرك لجمع الاوراق بل يجب ان تفنى الاوراق لخدمتك فانت انسان.
+            </p>
+            <div class="support-cards">
+                <div class="card">
+                    <h3>Patreon</h3>
+                    <p>دعم  لتحرير اخوتك من العبودية</p>
+                    <a href="#" style="color: var(--accent-blue); text-decoration: none; margin-top: 15px; display: block;">ادعمنا الآن ←</a>
+                </div>
+                <div class="card">
+                    <h3>Crypto</h3>
+                    <p>منصة العملات الجديدة</p>
+                    <small>0x1234...abcd</small>
+                </div>
+                <div class="card">
+                    <h3>Direct</h3>
+                    <p>دعم مباشر للمشروع</p>
+                    <a href="#" style="color: var(--accent-blue); text-decoration: none; margin-top: 15px; display: block;">رابط الدفع ←</a>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="social-links">
+                <a href="#">يوتيوب</a>
+                <a href="#">انستغرام</a>
+                <a href="#">تليجرام</a>
+            </div>
+            <p>"العمل شغف وليس عبودية NEXT."</p>
+            <p style="margin-top: 20px; font-size: 0.7rem; opacity: 0.5;">© 2026 NEXT Movement - All Rights Reserved</p>
+        </footer>
+    </div>
+
+</body>
+</html>
